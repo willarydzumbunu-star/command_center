@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Business Demos</title>
+<style>
+body{background:#0d1117;color:#fff;font-family:Arial;text-align:center;padding:20px}
+h1{color:#00ff88} button{background:#161b22;color:#fff;border:1px solid #30363d;padding:14px;border-radius:14px;margin:5px;font-size:15px}
+.card{background:#161b22;border:1px solid #30363d;border-radius:18px;padding:20px;max-width:480px;margin:20px auto;text-align:left}
+.price{float:right;color:#00ff88;font-weight:bold} li{margin:14px 0;font-size:17px}
+.wa{display:block;background:#25D366;color:#000;text-align:center;padding:16px;border-radius:14px;font-weight:bold;text-decoration:none;margin-top:20px}
+</style></head><body>
+<h1>💼 Business Demos</h1>
+<p>Tap a business to see its app</p>
+<div id="btns"></div>
+<div class="card" id="card"></div>
+<script>
+let data={
+"✂️ Barber":{name:"Fresh Cuts Barbershop",items:[["Haircut","$3"],["Beard Trim","$2"],["Haircut + Beard","$4"],["Kids Cut","$2"]]},
+"👟 Clothing":{name:"Streetwear Plug",items:[["Sneakers","$25"],["Hoodie","$15"],["T-Shirt","$8"],["Cap","$5"]]},
+"📱 Phones":{name:"Phone Fix Centre",items:[["Screen Repair","$20"],["Battery","$12"],["Charger","$5"],["Cover + Glass","$6"]]},
+"🍗 Food":{name:"Chicken Spot",items:[["2 Piece + Chips","$4"],["Full Chicken","$9"],["Burger","$3"],["Drink","$1"]]},
+"🛒 Tuckshop":{name:"Corner Tuckshop",items:[["Bread","$1"],["Milk 1L","$1.50"],["Eggs x12","$3"],["Airtime","Any"]]}
+};
+function show(k){let b=data[k];
+card.innerHTML="<h2>"+b.name+"</h2><ul>"+
+b.items.map(i=>"<li>"+i[0]+"<span class='price'>"+i[1]+"</span></li>").join("")+
+"</ul><a class='wa' href='https://wa.me/'>💬 Order on WhatsApp</a><p>Open daily • Harare</p>";}
+Object.keys(data).forEach(k=>{let btn=document.createElement('button');
+btn.innerText=k;btn.onclick=()=>show(k);btns.appendChild(btn);});
+show("✂️ Barber");
+</script></body></html>
