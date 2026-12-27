@@ -9,20 +9,23 @@ h1{margin:8px}h1 span{color:#ff4444}
 .tabs{display:flex;gap:10px}.tabs button{flex:1;padding:15px;border-radius:14px;border:0;font-weight:bold;font-size:16px;background:#30363d;color:#fff}
 .tabs .on{background:#ff4444}
 label{font-weight:bold;display:block;margin-top:16px}
-input,select{width:100%;padding:15px;margin-top:7px;border-radius:13px;border:1px solid #30363d;background:#0d1117;color:#fff;font-size:16px}
+input{width:100%;padding:15px;margin-top:7px;border-radius:13px;border:1px solid #30363d;background:#0d1117;color:#fff;font-size:16px}
 .chips{display:flex;gap:8px;margin-top:10px}.chips button{flex:1;padding:11px;border-radius:20px;border:1px solid #ff4444;background:transparent;color:#fff;font-weight:bold}
 .total{background:#0d1117;border:1px dashed #00ff88;border-radius:16px;padding:17px;text-align:center;font-size:18px;margin-top:18px;line-height:1.7}
 .big{font-size:30px;color:#00ff88;font-weight:bold}
-.main{width:100%;background:#25D366;color:#000;border:0;padding:17px;border-radius:15px;font-size:18px;font-weight:bold;margin-top:16px}
-.copy{width:100%;padding:13px;border-radius:13px;border:1px solid #30363d;background:#21262d;color:#fff;font-weight:bold;margin-top:10px}
+.paybox{background:#0d1117;border:2px solid #00ff88;border-radius:16px;padding:18px;text-align:center;margin-top:16px}
+.ecocash{font-size:28px;font-weight:bold;color:#00ff88;letter-spacing:1px}
+.main{width:100%;background:#00ff88;color:#000;border:0;padding:17px;border-radius:15px;font-size:18px;font-weight:bold;margin-top:14px}
+.copy{width:100%;padding:14px;border-radius:13px;border:0;background:#ff4444;color:#fff;font-weight:bold;margin-top:10px;font-size:16px}
 .steps{display:flex;justify-content:space-between;text-align:center;font-size:13px;color:#ccc;margin:18px 0}
 .faq{background:#161b22;border-radius:16px;padding:16px;max-width:500px;margin:10px auto;text-align:left}
+#done{display:none;background:#00ff8822;border:1px solid #00ff88;border-radius:16px;padding:18px;margin-top:16px;text-align:center;line-height:1.8}
 small{color:#aaa}
 </style></head><body>
 <div class="logo">🔴</div>
 <div class="badge">● ONLINE • FAST • 5-15 MINUTES</div>
 <h1>Willary <span>Deriv Agent</span></h1>
-<p>Deposit & Withdraw • Only 5% Fee<br>EcoCash • InnBucks • Cash</p>
+<p>Deposit & Withdraw • Only 5% Fee<br>Pay with EcoCash</p>
 
 <div class="card">
 <div class="tabs">
@@ -39,19 +42,25 @@ small{color:#aaa}
 <button onclick="setAmt(20)">$20</button><button onclick="setAmt(50)">$50</button>
 <button onclick="setAmt(100)">$100</button>
 </div>
-<label>Payment method</label>
-<select id="pay"><option>EcoCash</option><option>InnBucks</option><option>Cash</option></select>
 
-<div class="steps"><div>1️⃣<br>Order</div><div>2️⃣<br>Pay</div><div>3️⃣<br>Send proof</div><div>4️⃣<br>Done ✅</div></div>
+<div class="steps"><div>1️⃣<br>Enter amount</div><div>2️⃣<br>Pay EcoCash</div><div>3️⃣<br>Screenshot</div><div>4️⃣<br>Done ✅</div></div>
 <div class="total" id="out"></div>
-<button class="copy" onclick="copyNum()">📋 Copy EcoCash Number: YOUR_ECOCASH</button>
-<button class="main" onclick="order()">💬 Send Order on WhatsApp</button>
+
+<div class="paybox">
+Pay EcoCash to:<br>
+<div class="ecocash">0774863048</div>
+<small>Willary Deriv Agent</small>
+<button class="copy" onclick="copyNum()">📋 Copy EcoCash Number</button>
+</div>
+
+<button class="main" onclick="paid()">✅ I HAVE PAID</button>
+<div id="done"></div>
 <p><small>🔒 Never share your Deriv password. We only need your CR number. Minimum $5.</small></p>
 </div>
 
-<div class="faq"><b>❓ How long?</b><br>5-15 minutes after payment proof.</div>
+<div class="faq"><b>❓ How long?</b><br>5-15 minutes after payment.</div>
 <div class="faq"><b>❓ Fee?</b><br>Only 5%. Deposit $20, pay $21 total.</div>
-<div class="faq"><b>❓ Is it safe?</b><br>Yes. No password needed, ever.</div>
+<div class="faq"><b>❓ After paying?</b><br>Tap I HAVE PAID and screenshot your Order ID.</div>
 <p><small>Willary Deriv Agent • Harare, Zimbabwe</small></p>
 
 <script>
@@ -62,20 +71,21 @@ amtlabel.innerText=t=="Deposit"?"Amount to deposit (USD)":"Amount to withdraw (U
 function setAmt(a){amt.value=a;calc();}
 function calc(){let a=+amt.value||0,f=a*.05;
 out.innerHTML=type+": <b>$"+a.toFixed(2)+"</b><br>Fee 5%: $"+f.toFixed(2)+
-(type=="Deposit"?"<br>You pay<br><span class='big'>$"+(a+f).toFixed(2)+"</span>":
-"<br>You receive<br><span class='big'>$"+(a-f).toFixed(2)+"</span>");}
-function copyNum(){navigator.clipboard.writeText("YOUR_ECOCASH");alert("EcoCash number copied ✅");}
-function order(){let a=+amt.value||0;
+(type=="Deposit"?"<br>Pay on EcoCash<br><span class='big'>$"+(a+f).toFixed(2)+"</span>":
+"<br>You receive on EcoCash<br><span class='big'>$"+(a-f).toFixed(2)+"</span>");}
+function copyNum(){navigator.clipboard.writeText("0774863048");alert("EcoCash number copied ✅ 0774863048");}
+function paid(){let a=+amt.value||0;
 if(a<5)return alert("Minimum is $5");
 if(!name.value||!cr.value)return alert("Fill your name and CR number");
 localStorage.name=name.value;localStorage.cr=cr.value;
 let id="WA"+Date.now().toString().slice(-6);
 let total=type=="Deposit"?a*1.05:a*.95;
-let msg="🔴 DERIV "+type.toUpperCase()+" ORDER%0AOrder ID: "+id+
-"%0AName: "+name.value+"%0ACR/Email: "+cr.value+
-"%0AAmount: $"+a.toFixed(2)+"%0AFee 5%: $"+(a*.05).toFixed(2)+
-"%0A"+(type=="Deposit"?"Total to pay: $":"Total to receive: $")+total.toFixed(2)+
-"%0APayment: "+pay.value+"%0A%0AI am ready ✅";
-window.open("https://wa.me/YOURNUMBER?text="+msg);}
+done.style.display="block";
+done.innerHTML="✅ <b>ORDER CREATED</b><br>Order ID: <b>"+id+"</b><br>"+
+type+": $"+a.toFixed(2)+"<br>"+
+(type=="Deposit"?"Paid: $":"Receive: $")+total.toFixed(2)+
+"<br>Name: "+name.value+"<br>CR: "+cr.value+
+"<br><b>📸 Screenshot this now</b>";
+done.scrollIntoView({behavior:"smooth"});}
 calc();
 </script></body></html>
