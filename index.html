@@ -2,23 +2,72 @@
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Command Center</title>
 <style>
-body{background:#0d1117;color:#fff;font-family:Arial;text-align:center;padding:20px}
-h1{color:#00ff88} .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:500px;margin:auto}
-a{background:#161b22;color:#fff;text-decoration:none;padding:22px 10px;border-radius:16px;border:1px solid #30363d;font-size:18px}
-a:active{background:#00ff88;color:#000} p{color:#8b949e}
+body{background:#0d1117;color:#fff;font-family:Arial;text-align:center;padding:20px;margin:0}
+h1{color:#00ff88;margin:10px 0 5px} h2{color:#00ff88;text-align:left;max-width:500px;margin:25px auto 10px;font-size:18px}
+#clock{font-size:38px;color:#00ff88;font-weight:bold} p{color:#8b949e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:500px;margin:auto}
+a{background:#161b22;color:#fff;text-decoration:none;padding:20px 8px;border-radius:16px;border:1px solid #30363d;font-size:16px}
+a:active{background:#00ff88;color:#000}
+input,textarea{width:92%;max-width:480px;padding:15px;border-radius:14px;border:1px solid #30363d;background:#161b22;color:#fff;font-size:16px}
+button{background:#00ff88;border:0;padding:14px 25px;border-radius:14px;font-size:16px;font-weight:bold;margin-top:10px}
 </style></head><body>
+
 <h1>⚡ Command Center</h1>
+<div id="clock">--:--:--</div>
+<p id="date"></p>
 <p>Willary • Trading AI • Projects</p>
+
+<form action="https://www.google.com/search">
+<input name="q" placeholder="🔍 Search Google...">
+<br><button>Search</button>
+</form>
+
+<h2>📈 Trading</h2>
 <div class="grid">
-<a href="https://github.com/willarydzumbure-star">🐙 GitHub</a>
-<a href="https://github.com/willarydzumbure-star/command_center">🌐 This Website</a>
 <a href="https://app.deriv.com">📈 Deriv</a>
-<a href="https://www.google.com">🔍 Google</a>
-<a href="https://www.youtube.com">▶️ YouTube</a>
-<a href="https://web.whatsapp.com">💬 WhatsApp Web</a>
+<a href="https://www.mql5.com/en/trading">💹 MT5 Web</a>
+<a href="https://www.tradingview.com">📊 TradingView</a>
+<a href="https://www.forexfactory.com">📰 Forex News</a>
+<a href="https://www.xe.com/currencyconverter">💱 Currency</a>
+<a href="https://www.investing.com">🌍 Investing</a>
+</div>
+
+<h2>🤖 AI</h2>
+<div class="grid">
 <a href="https://www.meta.ai">🤖 Meta AI</a>
 <a href="https://chatgpt.com">🧠 ChatGPT</a>
+<a href="https://gemini.google.com">✨ Gemini</a>
+<a href="https://claude.ai">🟠 Claude</a>
 </div>
+
+<h2>💻 Coding / Projects</h2>
+<div class="grid">
+<a href="https://github.com/willarydzumbunu-star">🐙 GitHub</a>
+<a href="https://github.com/willarydzumbunu-star?tab=repositories">📁 My Projects</a>
+<a href="https://developer.android.com/studio">🤖 Android Studio</a>
+<a href="https://replit.com">▶️ Replit</a>
+</div>
+
+<h2>🌐 Daily</h2>
+<div class="grid">
+<a href="https://www.youtube.com">▶️ YouTube</a>
+<a href="https://web.whatsapp.com">💬 WhatsApp Web</a>
+<a href="https://mail.google.com">📧 Gmail</a>
+<a href="https://drive.google.com">📂 Google Drive</a>
+<a href="https://www.google.com/maps">🗺️ Maps</a>
+<a href="https://www.google.com/search?q=weather+Harare">🌤️ Weather Harare</a>
+</div>
+
+<h2>📝 My Notes</h2>
+<textarea id="notes" rows="5" placeholder="Write notes here, auto-saves..."></textarea>
+
 <p>Trading AI bot running on GitHub Actions</p>
+
+<script>
+setInterval(()=>{let d=new Date();
+clock.innerText=d.toLocaleTimeString();
+date.innerText=d.toDateString();},1000);
+notes.value=localStorage.getItem('notes')||'';
+notes.oninput=()=>localStorage.setItem('notes',notes.value);
+</script>
 </body></html>
-<!-- v 2-->
